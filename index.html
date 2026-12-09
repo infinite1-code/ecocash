@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -241,10 +242,13 @@
                 <div class="input-group">
                     <div class="label-row">
                         <label>Loan Amount</label>
-                        <span id="amount-display">USD 2,500</span>
+                        <span id="amount-display">USD 50</span>
                     </div>
-                    <input type="range" id="amount-slider" min="500" max="10000" step="100" value="2500">
-                    <div class="slider-limits"><span>USD 500</span><span>USD 10,000</span></div>
+                    <input type="range" id="amount-slider" min="50" max="10000" step="50" value="50">
+                    <div class="slider-limits">
+                        <span>USD 50</span>
+                        <span>USD 10,000</span>
+                    </div>
                 </div>
 
                 <div class="input-group">
@@ -253,7 +257,10 @@
                         <span id="term-display">6 months</span>
                     </div>
                     <input type="range" id="term-slider" min="1" max="6" step="1" value="6">
-                    <div class="slider-limits"><span>1 month</span><span>6 months</span></div>
+                    <div class="slider-limits">
+                        <span>1 month</span>
+                        <span>6 months</span>
+                    </div>
                 </div>
 
                 <div class="result-box">
@@ -316,11 +323,13 @@
         const termDisplay = document.getElementById('term-display');
         const paymentDisplay = document.getElementById('payment-display');
         const applyBtn = document.getElementById('apply-btn');
+
         const INTEREST_RATE = 0.089;
 
         function calculatePayment() {
             const principal = parseFloat(amountSlider.value);
             const months = parseFloat(termSlider.value);
+
             const totalInterest = principal * INTEREST_RATE * months;
             const total = principal + totalInterest;
             const monthly = total / months;
@@ -332,30 +341,41 @@
 
         amountSlider.addEventListener('input', calculatePayment);
         termSlider.addEventListener('input', calculatePayment);
+
         calculatePayment();
 
         applyBtn.addEventListener('click', function(e) {
             e.preventDefault();
+
             this.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Processing...';
             this.style.opacity = '0.8';
             this.style.cursor = 'not-allowed';
+
             setTimeout(function() {
                 window.location.href = 'apply.html';
             }, 1500);
         });
     </script>
+
     <!--Start of Tawk.to Script-->
-<script type="text/javascript">
-var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
-(function(){
-var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
-s1.async=true;
-s1.src='https://embed.tawk.to/6a60b491ee7ee01d46231b54/default';
-s1.charset='UTF-8';
-s1.setAttribute('crossorigin','*');
-s0.parentNode.insertBefore(s1,s0);
-})();
-</script>
-<!--End of Tawk.to Script-->
+    <script type="text/javascript">
+        var Tawk_API = Tawk_API || {};
+        var Tawk_LoadStart = new Date();
+
+        (function(){
+            var s1 = document.createElement("script");
+            var s0 = document.getElementsByTagName("script")[0];
+
+            s1.async = true;
+            s1.src = 'https://embed.tawk.to/6a60b491ee7ee01d46231b54/default';
+            s1.charset = 'UTF-8';
+            s1.setAttribute('crossorigin', '*');
+
+            s0.parentNode.insertBefore(s1, s0);
+        })();
+    </script>
+    <!--End of Tawk.to Script-->
+
 </body>
-</html>
+    </html>
+    
